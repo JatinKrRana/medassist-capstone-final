@@ -1,0 +1,10 @@
+{
+  "event": "discharge_ready",
+  "patient_id": "P98765",
+  "patient_name": "John Doe",
+  "patient_email": "someone@example.com",
+  "summary_url": "https://ehr-system/patient/P98765/discharge-summary.pdf",
+  "consent": true,
+  "source": "ehr-system",
+  "meta": { "encounter_id": "E654" }
+}

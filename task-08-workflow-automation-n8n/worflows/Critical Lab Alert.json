@@ -1,0 +1,119 @@
+{
+  "name": "Critical Lab Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/lab_result",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c38220f0-d503-4371-aeee-a400b4121d2e",
+      "name": "Webhook",
+      "webhookId": "1b4ce1e2-78a4-4d26-85a1-48de1798923b"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "407ee669-34ae-4fcf-8f05-d9dac9473764",
+              "leftValue": "={{ $json.body.result_value }}",
+              "rightValue": 6,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "={{ false }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a16b237d-9cc9-4858-9dc7-33fc70717c27",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C09FK56QARW",
+          "mode": "list",
+          "cachedResultName": "gen-ai-group-viii"
+        },
+        "text": "=🚨 Critical Lab Alert 🚨 Patient {{ $json.body.patient_id }} has high {{ $json.body.test_name }} = {{ $json.body.result_value }} {{ $json.body.unit }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "7a855b9f-c91f-4f16-86ea-19728f1b2b62",
+      "name": "Send a message",
+      "webhookId": "8970fcc8-9a12-411d-ac96-50e600ac890f",
+      "credentials": {
+        "slackApi": {
+          "id": "BfQCsKrWzOj3rwjB",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "31213f7b-8257-4a66-ac69-20675cb593c8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "61d433d42427f8066561f97d5c25dbc64db469a98ea7d87205032ad81375b534"
+  },
+  "id": "u9W4BDay1VKZPIdR",
+  "tags": []
+}

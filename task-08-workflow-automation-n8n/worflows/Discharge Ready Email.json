@@ -1,0 +1,199 @@
+{
+  "name": "Discharge Ready Email",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/discharge_ready",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "dbf8c520-d7bb-4996-97d8-b2af10865508",
+      "name": "Webhook",
+      "webhookId": "e594d837-c041-4064-8b17-2d2e08d75a37"
+    },
+    {
+      "parameters": {
+        "sendTo": "=jatinrana021@gmail.com",
+        "subject": "Discharge Summary Ready",
+        "message": "=Subject: Your Discharge Summary is Ready\n\nDear {{$json.body.patient_name}},\n\nYour discharge summary is now available.  \nYou can download it here: {{$json.body.summary_url}}\n\nBest regards,  \nMedAssist Team\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "1364b335-5362-47a0-b8f7-4bf5ad429605",
+      "name": "Send a message",
+      "webhookId": "2df87d89-ae1f-4e1b-be94-6e56f6f30add",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YgboxxiKMAmr8KfI",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1q3elp_6tFuSsnX-JMhkimFKH9YSAMYOp5CuVNQ-BeH8/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q3elp_6tFuSsnX-JMhkimFKH9YSAMYOp5CuVNQ-BeH8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "patient_id": "={{ $('Webhook').item.json.body.patient_id }}",
+            "patient_name": "={{ $('Webhook').item.json.body.patient_name }}",
+            "patient_email": "={{ $('Webhook').item.json.body.patient_email }}",
+            "summary_url": "={{ $('Webhook').item.json.body.summary_url }}",
+            "consent": "={{ $('Webhook').item.json.body.consent }}",
+            "source": "={{ $('Webhook').item.json.body.source }}",
+            "encounter_id": "={{ $('Webhook').item.json.body.meta.encounter_id }}"
+          },
+          "matchingColumns": [
+            "patient_id"
+          ],
+          "schema": [
+            {
+              "id": "patient_id",
+              "displayName": "patient_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "patient_name",
+              "displayName": "patient_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "patient_email",
+              "displayName": "patient_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary_url",
+              "displayName": "summary_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "consent",
+              "displayName": "consent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "encounter_id",
+              "displayName": "encounter_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f0648f3c-04bc-4bb2-a43f-6cc9a9a210a4",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hHUPmaWPyrDcnAOh",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "afe3826d-6f98-4036-9465-3abe8b1e351d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "61d433d42427f8066561f97d5c25dbc64db469a98ea7d87205032ad81375b534"
+  },
+  "id": "4TZkhoXXlzzlSHWY",
+  "tags": []
+}

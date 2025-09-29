@@ -1,0 +1,11 @@
+{
+  "event": "chat_query",
+  "session_id": "S123",
+  "patient_id": "P54321",
+  "user_text": "What are the side effects of this medicine?",
+  "bot_text": "The common side effects include...",
+  "intent": "medication_info",
+  "timestamp": "2025-09-18T11:00:00Z",
+  "source": "chatbot",
+  "meta": { "language": "en" }
+}

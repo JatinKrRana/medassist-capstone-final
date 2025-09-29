@@ -1,0 +1,31 @@
+# Core LLM + LangChain stack
+langchain>=0.3.0
+langchain-community>=0.3.0
+langgraph>=0.0.45
+google-generativeai>=0.3.0
+openai>=1.40.0
+
+# Vector store + RAG dependencies
+faiss-cpu>=1.8.0
+tiktoken>=0.7.0
+pypdf>=4.0.0
+
+# Database support (for SQL QA)
+sqlalchemy>=2.0.30
+sqlite-utils>=3.36.0
+
+# Web + API utils (optional)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+requests>=2.32.0
+
+# Data manipulation + display
+pandas>=2.2.2
+numpy>=1.26.4
+
+# Visualization / notebook
+jupyter>=1.0.0
+matplotlib>=3.9.0
+
+# Optional but useful
+python-dotenv>=1.0.1
