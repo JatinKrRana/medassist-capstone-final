@@ -71,21 +71,12 @@ For example:
 
 ---
 
-## 🎥 Demo Videos
-
-Each folder contains a **short (3–6 min)** explanation video.
-For a complete walkthrough of all tasks and results, see:
-
-📹 **Final Walkthrough Video:** [medassist_capstone_walkthrough.mp4](link-to-your-video)
-
----
-
 ## 👥 Team Contributions
 
 | Member                                  | Contribution                                                                           |
 | --------------------------------------- | -------------------------------------------------------------------------------------- |
-| **You**                                 | Chatbot memory chain, RAG pipelines, SQL QA, summarization chains, workflow automation |
-| *(Optional: add teammate names if any)* |                                                                                        |
+| Jatin Kumar Rana                        | SQL QA, workflow automation                                                            |
+| Jatin Kanyan                            | Chatbot memory chain, RAG pipelines, summarization chains                              |    
 
 ---
 
