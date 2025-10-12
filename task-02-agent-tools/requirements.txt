@@ -1,0 +1,12 @@
+jupyterlab
+ipykernel
+langchain
+langgraph
+google-generativeai
+python-dotenv
+requests
+fastapi
+uvicorn
+networkx
+matplotlib
+graphviz
