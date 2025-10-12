@@ -1,4 +1,4 @@
-```markdown
+
 # 🧠 MedAssist GenAI — Task 02: Agent with External Tools
 ---
 
@@ -18,19 +18,17 @@ Explaination Video:- https://drive.google.com/file/d/1_OmmqD6zUpzhkID-PpIqPsXYFw
 
 ## ⚙️ Folder Structure
 
-```
-
+```bash
 task-02-agent-tools/
-│
-├── agent_runner.py            # Main entry script for running the agent
-├── tools_config.py            # Custom tool functions and logic
-├── .env                       # Contains GOOGLE_API_KEY
-├── requirements.txt            # Dependencies for the virtual environment
-├── README.md                   # (this file)
-└── **pycache**/                # Auto-generated cache (ignore)
-
-````
-
+├── tools_config.py          # contains the tools (dosage, bmi, insurance client)
+├── agent_runner.py            # builds & runs the agent (LangChain + tools)
+├── list_models.py
+├── mock_insurance_api.py   # small FastAPI app that emulates insurance eligibility
+├── agent_with_tools.ipynb
+├── requirements.txt
+├── README.md
+└── .env                     # store local API keys for dev (ignored in git)
+```
 ---
 
 ## 🚀 Features
