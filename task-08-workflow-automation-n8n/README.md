@@ -181,6 +181,31 @@ Since these webhooks carry **patient data**, secure them before deploying public
 
 ---
 
+## 🖼️ **Screenshots**
+**Lab Result Alerts → Slack**
+
+<img width="1384" height="494" alt="Screenshot 2025-10-12 225512" src="https://github.com/user-attachments/assets/cb0ad880-6dc7-4b37-8860-a272d908f719" />
+
+<img width="840" height="120" alt="Screenshot 2025-10-07 164431" src="https://github.com/user-attachments/assets/98a2e043-d343-4860-98bd-4d5bc8b326bb" />
+
+---
+
+**Discharge Ready → Gmail + Sheets**
+
+<img width="1233" height="542" alt="Screenshot 2025-10-07 164226" src="https://github.com/user-attachments/assets/21754f21-b863-4d65-b357-d1178305f8c2" />
+
+<img width="1140" height="425" alt="Screenshot 2025-10-07 164344" src="https://github.com/user-attachments/assets/3288ed64-0793-4e01-9e36-9a9243c4a853" />
+
+---
+
+**Chat Query → Sheets**
+
+<img width="962" height="484" alt="Screenshot 2025-10-07 164252" src="https://github.com/user-attachments/assets/40711b31-3294-47cb-9490-4cc0bd4e02e2" />
+
+<img width="998" height="346" alt="Screenshot 2025-10-07 164333" src="https://github.com/user-attachments/assets/a71e8e17-9fd5-45af-8cc2-2e137741896e" />
+
+---
+
 With these three workflows, Task 8 is complete ✅ – you have real-time lab alerts, discharge notifications, and chatbot query logging integrated into MedAssist IQ.
 
 ---
