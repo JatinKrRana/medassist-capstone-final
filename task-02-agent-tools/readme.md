@@ -1,11 +1,5 @@
----
-
 ```markdown
 # 🧠 MedAssist GenAI — Task 02: Agent with External Tools
-
-**Author:** MedAssist Project Team  
-**Module:** Task 02 — LangChain + Gemini Agent with Tool Use  
-
 ---
 
 ## 🩺 Overview
@@ -18,8 +12,9 @@ The agent is capable of performing:
 3. **Insurance eligibility checking**
 4. **External API call to fetch insurance data (mock server)**
 
-Explaination Video:- https://drive.google.com/file/d/1_OmmqD6zUpzhkID-PpIqPsXYFwdDPUks/view?usp=sharing
 ---
+
+Explaination Video:- https://drive.google.com/file/d/1_OmmqD6zUpzhkID-PpIqPsXYFwdDPUks/view?usp=sharing
 
 ## ⚙️ Folder Structure
 
@@ -187,17 +182,17 @@ The agent should now connect successfully and return the mock insurance details.
 
 ### 1️⃣ Agent Execution Console
 
-*(Add terminal screenshot of successful run below)*
+⬜️ <img width="2055" height="688" alt="Screenshot 2025-10-12 221950" src="https://github.com/user-attachments/assets/c7488e9f-50ca-460e-896b-0cd97ca56d0e" />
 
-⬜️ *(Insert Screenshot Here)*
+⬜️ <img width="2044" height="713" alt="Screenshot 2025-10-12 222006" src="https://github.com/user-attachments/assets/b642abe5-eed9-4ccb-b92e-c18682cb9add" />
 
 ---
 
 ### 2️⃣ Mock API Server Running on Port 8000
 
-*(Add screenshot of `uvicorn` terminal showing "Uvicorn running on [http://127.0.0.1:8000](http://127.0.0.1:8000)")*
+⬜️ <img width="2108" height="1021" alt="Screenshot 2025-10-12 222152" src="https://github.com/user-attachments/assets/579351c5-c42e-47b1-a629-b97ef49837c5" />
 
-⬜️ *(Insert Screenshot Here)*
+⬜️ <img width="1695" height="333" alt="Screenshot 2025-10-12 222230" src="https://github.com/user-attachments/assets/c0e018a1-9a7f-4633-b7de-d854ca79a2a8" />
 
 ---
 
@@ -240,16 +235,3 @@ The agent should now connect successfully and return the mock insurance details.
 * Integration of structured Python tools
 * Basic external API connectivity
 * Modular, reproducible project setup
-
-> **Next Step →** Proceed to **Task 03: Memory-Augmented Agents**
-
----
-
-**© 2025 MedAssist GenAI Project**
-
-```
-
----
-
-Would you like me to also create the **FastAPI `mock_api.py` file** (the one mentioned in the README) so you can test the external API successfully and capture that port 8000 screenshot?
-```
